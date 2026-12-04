@@ -11,3 +11,28 @@ generator client {
 datasource db {
   provider = "sqlite"
 }
+
+model Category {
+  id        String      @id @default(cuid())
+  name      String
+  slug      String      @unique
+  products  Product[]
+}
+
+model Product {
+  id            String    @id @default(cuid())
+  name          String
+  slug          String    @unique
+  description   String
+  priceCents    Int
+  image         String
+  stock         Int       @default(0)
+  sizes         String?
+  active        Boolean   @default(true)
+  categoryId    String
+  category      Category  @relation(fields: [categoryId], references: [id])
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  @@index([categoryId])
+}
