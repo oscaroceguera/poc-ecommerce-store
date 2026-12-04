@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { formatMXN } from "@/lib/money";
 import { getProductBySlug, getProductSlugs, parseSizes } from "@/lib/products";
+import { AddToCartButton } from "@/components/AddToCartButton";
 
 // Pre-renderiza en el build todos los productos que existen hoy.
 export async function generateStaticParams() {
@@ -62,7 +63,17 @@ async function ProductDetail({
         {sizes.length > 0 && (
           <p className="text-sm">Tallas: {sizes.join(", ")}</p>
         )}
-        {/* Parte 04: aquí va <AddToCartButton /> */}
+        <AddToCartButton
+          product={{
+            id: product.id,
+            slug: product.slug,
+            name: product.name,
+            image: product.image,
+            priceCents: product.priceCents,
+            stock: product.stock,
+          }}
+          sizes={sizes}
+        />
       </div>
     </div>
   );
