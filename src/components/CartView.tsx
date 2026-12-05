@@ -10,6 +10,7 @@ import {
   useCartStore,
 } from "@/store/cart";
 import { useCartHydrated } from "@/store/useHydrated";
+import { CheckoutButton } from "./CheckoutButton";
 
 export function CartView() {
   const hydrated = useCartHydrated();
@@ -88,6 +89,7 @@ export function CartView() {
       <p className="text-right text-xs text-zinc-500">
         El total final se calcula en el servidor con los precios vigentes.
       </p>
+      <CheckoutButton />
     </div>
   );
 }
